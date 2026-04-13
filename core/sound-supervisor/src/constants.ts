@@ -7,7 +7,10 @@ function checkInt(s: string | undefined): number | undefined {
 let deviceType: string = process.env.BALENA_DEVICE_TYPE ?? 'unknown'
 
 export function defaultMode(): SoundModes {
-  return ['raspberry-pi', 'raspberry-pi2', 'unknown'].includes(deviceType) ? SoundModes.STANDALONE : SoundModes.MULTI_ROOM
+  // Multiroom services were removed from this fork, so always default to standalone.
+  // The multiroom code paths in SoundConfig/index.ts remain dormant but must never
+  // be entered by default — they would try to start services that don't exist.
+  return SoundModes.STANDALONE
 }
 
 export const constants = {
