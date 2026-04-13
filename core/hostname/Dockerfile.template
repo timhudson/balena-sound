@@ -1,1 +1,9 @@
-FROM bh.cr/g_tomas_migone1/hostname-%%BALENA_ARCH%%
+FROM balenalib/%%BALENA_ARCH%%-alpine:latest
+
+RUN install_packages curl jq
+
+WORKDIR /usr/src
+COPY entry.sh ./
+RUN chmod +x entry.sh
+
+CMD ["./entry.sh"]
